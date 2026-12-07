@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0b09">
+<meta name="description" content="Ajay Jangid — Robotics Instructor, PGT Computer Science and Web & App Developer. Building ideas into reality.">
+<title>Ajay Jangid — Robotics Instructor & Developer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono/index.css">
+<style>
+:root{
+  --ink:#0c0b09;--ink2:#151410;--paper:#efe9dc;--dim:#8d877a;--line:rgba(239,233,220,.12);
+  --hot:#ff5b1f;--hot2:#ffb38a;
+  --sans:"Space Grotesk Variable","Space Grotesk",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;
+  --pad:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--hot);color:var(--ink)}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:400}
+em.serif,.it{font-style:italic}
+.hot{color:var(--hot)}
+
+/* grain */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,3%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
+
+/* preloader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad)}
+.loader .boot{font-family:var(--mono);font-size:.75rem;color:var(--dim);line-height:1.9;min-height:9em}
+.loader .boot b{color:var(--hot);font-weight:400}
+.loader .count{font-size:clamp(5rem,22vw,18rem);font-weight:600;letter-spacing:-.06em;line-height:.8;align-self:flex-end;font-variant-numeric:tabular-nums}
+.loader .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--hot)}
+.no-js .loader{display:none}
+
+/* cursor */
+.cursor,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:95;border-radius:50%;mix-blend-mode:difference}
+.cursor{width:38px;height:38px;border:1px solid var(--paper);margin:-19px 0 0 -19px;transition:width .3s,height .3s,margin .3s,background .3s}
+.cursor.big{width:90px;height:90px;margin:-45px 0 0 -45px;background:var(--paper)}
+.cursor-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:var(--paper)}
+@media (hover:none){.cursor,.cursor-dot{display:none}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);mix-blend-mode:difference}
+.logo{font-weight:700;letter-spacing:-.02em;font-size:1.05rem}
+.logo span{font-family:var(--serif);font-style:italic;font-weight:400}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{position:relative;display:inline-block;overflow:hidden}
+.nav ul a span{display:block;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.nav ul a span:after{content:attr(data-t);position:absolute;left:0;top:100%}
+.nav ul a:hover span{transform:translateY(-100%)}
+.status{display:flex;align-items:center;gap:8px}
+.status i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.menu-btn{display:none;background:none;border:0;color:var(--paper);font:inherit;cursor:pointer}
+@media(max-width:860px){.nav ul,.status{display:none}.menu-btn{display:block}}
+.sheet{position:fixed;inset:0;z-index:60;background:var(--hot);color:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:var(--pad);clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.sheet.open{clip-path:inset(0 0 0 0)}
+.sheet a{font-size:clamp(2.6rem,12vw,5rem);font-weight:600;letter-spacing:-.05em;line-height:1.05}
+.sheet button{position:absolute;top:20px;right:var(--pad);background:none;border:0;font:inherit;color:var(--ink);cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 36px;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero>*:not(canvas){position:relative;z-index:1}
+.hero-top{display:flex;justify-content:space-between;gap:24px;margin-bottom:auto;padding-top:20px;color:var(--dim)}
+.hero-top p{max-width:280px}
+.hero h1{font-size:clamp(3.4rem,13.2vw,15rem);font-weight:600;letter-spacing:-.065em;line-height:.86;text-transform:uppercase}
+.hero h1 .row{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .row>span{display:inline-block}
+.hero h1 .serif{text-transform:none;font-style:italic;font-weight:400;letter-spacing:-.03em;color:var(--hot)}
+.hero-bottom{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:24px;align-items:end;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.hero-bottom p{color:var(--dim);font-size:.95rem;max-width:360px}
+.hero-bottom p strong{color:var(--paper);font-weight:500}
+.scroll-cue{display:flex;align-items:center;gap:10px}
+.scroll-cue .ln{width:1px;height:42px;background:var(--line);position:relative;overflow:hidden}
+.scroll-cue .ln:after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:var(--hot);animation:drip 1.8s infinite}
+@keyframes drip{to{top:100%}}
+@media(max-width:860px){.hero h1{font-size:17.5vw}.hero-top p:last-child{display:none}.hero-bottom{grid-template-columns:1fr 1fr}.hero-bottom p:first-child{grid-column:1/-1}.scroll-cue{display:none}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--ink)}
+.mq-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq-track span{font-size:clamp(1.8rem,4.6vw,3.8rem);font-weight:500;letter-spacing:-.04em;padding-right:.6em;white-space:nowrap}
+.mq-track span i{font-family:var(--serif);color:var(--hot);padding-right:.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{position:relative;padding:clamp(90px,14vw,180px) var(--pad)}
+.label{display:flex;gap:14px;align-items:center;color:var(--dim);margin-bottom:clamp(30px,5vw,60px)}
+.label:before{content:"";width:28px;height:1px;background:var(--hot)}
+
+/* about */
+.manifesto{font-size:clamp(1.7rem,4.3vw,4.1rem);font-weight:500;letter-spacing:-.04em;line-height:1.08;max-width:1300px}
+.manifesto .serif{font-style:italic;font-weight:400}
+.manifesto .w{display:inline-block}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);margin-top:clamp(60px,9vw,120px)}
+.about-grid p{color:var(--dim);font-size:1.05rem;max-width:520px}
+.about-grid p+p{margin-top:1em}
+.specs{border-top:1px solid var(--line)}
+.spec{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.spec b{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:500;letter-spacing:-.03em}
+.spec span{color:var(--dim)}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+/* toolkit */
+.tk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
+.big{font-size:clamp(2.8rem,8vw,7.5rem);font-weight:600;letter-spacing:-.06em;line-height:.9}
+.big .serif{font-style:italic;font-weight:400;letter-spacing:-.03em}
+.tk-head p{color:var(--dim);max-width:340px}
+.tk{border-top:1px solid var(--line)}
+.tk-row{position:relative;display:grid;grid-template-columns:70px 1fr 1.1fr;gap:20px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);overflow:hidden;cursor:default}
+.tk-row:before{content:"";position:absolute;inset:0;background:var(--hot);transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:0}
+.tk-row>*{position:relative;z-index:1;transition:color .4s,transform .55s cubic-bezier(.7,0,.2,1)}
+.tk-row h3{font-size:clamp(1.6rem,3.6vw,3.2rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+.tk-row .n{color:var(--dim)}
+.tk-row .d{color:var(--dim);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--paper);transition:border-color .4s}
+@media(hover:hover){
+  .tk-row:hover:before{transform:scaleY(1)}
+  .tk-row:hover>*{color:var(--ink)}
+  .tk-row:hover h3{transform:translateX(18px)}
+  .tk-row:hover .tag{border-color:rgba(12,11,9,.3);color:var(--ink)}
+}
+@media(max-width:860px){.tk-row{grid-template-columns:34px 1fr;row-gap:10px;padding:24px 0}.tk-row>div{grid-column:2}.tk-row .n{align-self:start;padding-top:.5em}}
+
+/* projects */
+.work{padding:0;background:var(--paper);color:var(--ink)}
+.work-intro{padding:clamp(90px,12vw,150px) var(--pad) 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.work-intro .label{color:#6b665b}
+.work-intro p{max-width:340px;color:#5d584e}
+.pin{overflow:hidden}
+.track{display:flex;gap:clamp(16px,2vw,28px);padding:20px var(--pad) clamp(70px,9vw,110px);width:max-content}
+.proj{width:min(78vw,560px);flex:none;display:flex;flex-direction:column}
+.proj .art{aspect-ratio:4/3.1;background:var(--ink);border-radius:6px;position:relative;overflow:hidden;display:grid;place-items:center}
+.proj .art svg{width:72%;height:72%;overflow:visible}
+.proj .art svg *{vector-effect:non-scaling-stroke}
+.proj .art .corner{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;color:var(--dim)}
+.proj .art:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(255,91,31,.08));pointer-events:none}
+.proj-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
+.proj h3{font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+.proj .cat{color:#6b665b;white-space:nowrap}
+.proj p{color:#5d584e;margin-top:10px;max-width:470px;font-size:.96rem}
+.proj .tags .tag{color:var(--ink);border-color:rgba(12,11,9,.18)}
+.proj.end{justify-content:center;width:min(70vw,420px)}
+.proj.end .big{color:var(--ink)}
+.proj.end a{margin-top:26px;align-self:flex-start}
+.draw{fill:none;stroke:var(--paper);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.draw.h{stroke:var(--hot)}
+.fillh{fill:var(--hot)}
+@media(max-width:899px){.track{flex-direction:column;width:auto}.proj,.proj.end{width:100%}}
+
+/* journey */
+.journey-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,7vw,120px)}
+.journey-grid .sticky{position:sticky;top:120px;align-self:start}
+.step{padding:38px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:60px 1fr;gap:16px}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step .n{color:var(--hot)}
+.step h3{font-size:clamp(1.5rem,2.8vw,2.3rem);font-weight:500;letter-spacing:-.04em;line-height:1.05}
+.step p{color:var(--dim);margin-top:10px;max-width:480px}
+@media(max-width:860px){.journey-grid{grid-template-columns:1fr}.journey-grid .sticky{position:static}}
+
+/* belief */
+.belief{text-align:center;overflow:hidden;padding-block:clamp(110px,16vw,220px)}
+.belief h2{font-size:clamp(3rem,12vw,13rem);font-weight:600;letter-spacing:-.065em;line-height:.85;text-transform:uppercase}
+.belief h2 .serif{text-transform:none;font-style:italic;font-weight:400;color:var(--hot);letter-spacing:-.03em}
+.belief p{color:var(--dim);max-width:520px;margin:40px auto 0;font-size:1.05rem}
+
+/* contact */
+.contact{background:var(--hot);color:var(--ink);padding-bottom:30px;overflow:hidden}
+.contact .label{color:var(--ink)}.contact .label:before{background:var(--ink)}
+.contact h2{font-size:clamp(3.6rem,15vw,17rem);font-weight:600;letter-spacing:-.07em;line-height:.82}
+.contact h2 .serif{font-style:italic;font-weight:400;letter-spacing:-.04em}
+.contact-row{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:clamp(40px,6vw,80px);flex-wrap:wrap}
+.contact-row p{max-width:420px;font-size:1.1rem}
+.mag{position:relative;display:inline-grid;place-items:center;width:clamp(150px,16vw,200px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:500;text-align:center;line-height:1.2;transition:background .3s}
+.mag span{pointer-events:none}
+.mag:hover{background:#000}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(70px,10vw,130px);padding-top:22px;border-top:1px solid rgba(12,11,9,.25)}
+.btn-line{display:inline-flex;gap:10px;align-items:center;padding:14px 22px;border:1px solid currentColor;border-radius:99px;transition:background .3s,color .3s}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+
+/* phones & small screens */
+@media(max-width:600px){
+  .hero{min-height:92svh;padding-top:100px}
+  .hero-bottom{gap:18px}
+  .about-grid p{font-size:1rem}
+  .spec{padding:16px 0}
+  .tk-head{margin-bottom:30px}
+  .step{grid-template-columns:44px 1fr;padding:28px 0}
+  .proj .art .corner{top:12px;left:12px;right:12px}
+  .proj-meta{flex-direction:column;gap:6px}
+  .contact-row{flex-direction:column;align-items:flex-start}
+  .mag{width:140px}
+  .foot{flex-direction:column;gap:10px}
+  .sheet a{padding:4px 0}
+}
+@media(max-width:380px){.hero h1{font-size:17vw}.marquee{padding:16px 0}}
+/* landscape phones / short desktops with the pinned reel */
+@media(min-width:900px) and (max-height:760px){
+  .proj{width:min(78vw,560px,62vh)}
+  .proj p{display:none}
+  .track{padding-bottom:30px}
+}
+/* tablets */
+@media(min-width:601px) and (max-width:899px){
+  .track{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .proj.end{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+
+<div class="loader" aria-hidden="true">
+  <div class="boot" id="boot"></div>
+  <div class="count"><span id="count">0</span></div>
+  <div class="bar" id="bar"></div>
+</div>
+
+<header class="nav">
+  <a href="#top" class="logo">Ajay <span>Jangid</span></a>
+  <ul class="mono">
+    <li><a href="#about"><span data-t="About">About</span></a></li>
+    <li><a href="#toolkit"><span data-t="Toolkit">Toolkit</span></a></li>
+    <li><a href="#work"><span data-t="Work">Work</span></a></li>
+    <li><a href="#journey"><span data-t="Journey">Journey</span></a></li>
+    <li><a href="#contact"><span data-t="Contact">Contact</span></a></li>
+  </ul>
+  <div class="status mono"><i></i>Open to collaborate</div>
+  <button class="menu-btn mono" id="openMenu" aria-expanded="false" aria-controls="sheet" style="padding:10px 0 10px 16px">Menu</button>
+</header>
+<nav class="sheet" id="sheet">
+  <button class="mono" id="closeMenu" style="padding:10px 0 10px 16px">Close</button>
+  <a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hero-top mono">
+    <p>Robotics instructor<br>PGT — Computer Science</p>
+    <p>Arduino / IoT / Web<br>Learn by building</p>
+  </div>
+  <h1>
+    <span class="row"><span>Building</span></span>
+    <span class="row"><span>ideas <span class="serif">into</span></span></span>
+    <span class="row"><span>reality.</span></span>
+  </h1>
+  <div class="hero-bottom">
+    <p class="fade">Hello, I'm <strong>Ajay Jangid</strong> — a Computer Science educator and web & app developer who turns circuits, code and curiosity into hands-on learning.</p>
+    <div class="mono fade" style="color:var(--dim)">Qualification<br><span style="color:var(--paper)">MCA</span></div>
+    <div class="mono fade" style="color:var(--dim)">Focus<br><span style="color:var(--paper)">Robotics × Education</span></div>
+    <div class="scroll-cue mono fade"><div class="ln"></div>Scroll</div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+
+<section id="about">
+  <div class="label mono">01 — About</div>
+  <p class="manifesto" id="manifesto">I help learners move beyond <span class="serif">using</span> technology — to understanding, designing and <span class="serif hot">building</span> with it. Wires, sensors and lines of code become a classroom where ideas get real.</p>
+  <div class="about-grid">
+    <div>
+      <p>I'm an MCA-qualified professional working as a PGT (Computer Science), with a background in web and app development.</p>
+      <p>I make technology approachable through practical activities, creative problem-solving and project-based learning — bringing my teaching, software projects and love of robotics and electronics together.</p>
+    </div>
+    <div class="specs">
+      <div class="spec"><b>MCA</b><span class="mono">Qualification</span></div>
+      <div class="spec"><b>PGT</b><span class="mono">Computer Science</span></div>
+      <div class="spec"><b>Web & Apps</b><span class="mono">Development</span></div>
+      <div class="spec"><b>Robotics</b><span class="mono">Hands-on focus</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit" style="padding-top:0">
+  <div class="label mono">02 — Toolkit</div>
+  <div class="tk-head">
+    <h2 class="big">Skills <span class="serif">&amp;</span><br>interests</h2>
+    <p>A blend of computing, electronics and teaching — the kit for practical technology learning.</p>
+  </div>
+  <div class="tk">
+    <div class="tk-row"><span class="n mono">01</span><h3>Robotics & Electronics</h3><div><div class="d">Microcontroller projects, components and hands-on prototyping.</div><div class="tags"><span class="tag">Arduino</span><span class="tag">AFMotor</span><span class="tag">Sensors</span><span class="tag">RFID</span></div></div></div>
+    <div class="tk-row"><span class="n mono">02</span><h3>IoT & Automation</h3><div><div class="d">Connected devices, input/output systems and automation concepts.</div><div class="tags"><span class="tag">IoT</span><span class="tag">Embedded systems</span><span class="tag">Automation</span></div></div></div>
+    <div class="tk-row"><span class="n mono">03</span><h3>Programming</h3><div><div class="d">Logic and digital solutions through code and the web.</div><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span></div></div></div>
+    <div class="tk-row"><span class="n mono">04</span><h3>Databases & Apps</h3><div><div class="d">Data-driven applications on relational and spreadsheet back-ends.</div><div class="tags"><span class="tag">MySQL</span><span class="tag">SheetDB</span><span class="tag">Web apps</span></div></div></div>
+    <div class="tk-row"><span class="n mono">05</span><h3>Teaching & Mentoring</h3><div><div class="d">CS education, live demonstrations and student project guidance.</div><div class="tags"><span class="tag">CBSE CS</span><span class="tag">Project-based learning</span><span class="tag">Digital skills</span></div></div></div>
+    <div class="tk-row"><span class="n mono">06</span><h3>Problem Solving</h3><div><div class="d">Break it down, test the idea, improve the prototype. Repeat.</div><div class="tags"><span class="tag">Prototyping</span><span class="tag">Debugging</span><span class="tag">Design thinking</span></div></div></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="work-intro">
+    <div>
+      <div class="label mono">03 — Selected work</div>
+      <h2 class="big">Projects <span class="serif">&amp;</span><br>experiments</h2>
+    </div>
+    <p>From motor drivers and RFID readers to database-backed web apps — <span class="mono" id="projCount">05</span> builds, one mindset.</p>
+  </div>
+  <div class="pin" id="pin">
+    <div class="track" id="track">
+
+      <article class="proj">
+        <div class="art" data-cursor="View">
+          <div class="corner mono"><span>P—01</span><span>Arduino</span></div>
+          <svg viewBox="0 0 200 150">
+            <rect class="draw" x="40" y="45" width="120" height="55" rx="6"/>
+            <rect class="draw h" x="70" y="55" width="60" height="22" rx="2"/>
+            <path class="draw" d="M80 77v12M100 77v12M120 77v12"/>
+            <g class="wheel" style="transform-origin:55px 108px"><circle class="draw" cx="55" cy="108" r="17"/><path class="draw" d="M55 91v34M38 108h34"/></g>
+            <g class="wheel" style="transform-origin:145px 108px"><circle class="draw" cx="145" cy="108" r="17"/><path class="draw" d="M145 91v34M128 108h34"/></g>
+            <path class="draw" d="M100 45V25M92 25h16"/><circle class="fillh" cx="100" cy="22" r="3"/>
+            <path class="draw h" d="M5 135h190" stroke-dasharray="4 6"/>
+          </svg>
+        </div>
+        <div class="proj-meta"><h3>Arduino Motor Robot</h3><span class="cat mono">Robotics</span></div>
+        <p>A robot build using the AFMotor driver library to control DC motors — exploring movement, wiring and control logic.</p>
+        <div class="tags"><span class="tag">Arduino</span><span class="tag">AFMotor</span><span class="tag">Motor control</span></div>
+      </article>
+
+      <article class="proj">
+        <div class="art" data-cursor="View">
+          <div class="corner mono"><span>P—02</span><span>RFID</span></div>
+          <svg viewBox="0 0 200 150">
+            <rect class="draw" x="25" y="40" width="70" height="90" rx="6"/>
+            <rect class="draw h" x="38" y="55" width="44" height="28" rx="3"/>
+            <path class="draw" d="M40 100h40M40 112h28"/>
+            <path class="draw h wave" d="M110 70q10 15 0 30"/>
+            <path class="draw h wave" d="M122 60q18 25 0 50"/>
+            <path class="draw h wave" d="M134 50q26 35 0 70"/>
+            <circle class="draw" cx="170" cy="85" r="10"/><path class="draw" d="M165 95v14M175 95v14"/>
+            <circle class="fillh led" cx="170" cy="85" r="6"/>
+          </svg>
+        </div>
+        <div class="proj-meta"><h3>RFID & LED Project</h3><span class="cat mono">Electronics</span></div>
+        <p>RFID input meets LED output — a hands-on demo of identification, input processing and hardware response.</p>
+        <div class="tags"><span class="tag">RFID</span><span class="tag">LED</span><span class="tag">Electronics</span></div>
+      </article>
+
+      <article class="proj">
+        <div class="art" data-cursor="View">
+          <div class="corner mono"><span>P—03</span><span>Embedded</span></div>
+          <svg viewBox="0 0 200 150">
+            <rect class="draw" x="30" y="30" width="140" height="80" rx="5"/>
+            <rect class="draw h" x="42" y="42" width="116" height="56" rx="2"/>
+            <path class="draw h scope" d="M48 72 L62 72 L68 54 L76 88 L84 62 L92 76 L104 72 L118 72 L124 50 L132 92 L140 70 L152 70"/>
+            <path class="draw" d="M50 110v18M65 110v18M80 110v18M95 110v18M110 110v18M125 110v18M140 110v18M155 110v18"/>
+          </svg>
+        </div>
+        <div class="proj-meta"><h3>Arduino Nano OLED</h3><span class="cat mono">Display</span></div>
+        <p>A compact Arduino Nano + OLED build for visual output and embedded programming practice.</p>
+        <div class="tags"><span class="tag">Arduino Nano</span><span class="tag">OLED</span><span class="tag">Embedded</span></div>
+      </article>
+
+      
+
+      <article class="proj end">
+        <h3 class="big">Next build<span class="serif">?</span></h3>
+        <p style="color:#5d584e;margin-top:16px">Got an idea for a workshop, student project or app? Let's prototype it.</p>
+        <a href="#contact" class="btn-line mono">Start a conversation ↘</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="journey-grid">
+    <div class="sticky">
+      <div class="label mono">04 — Journey</div>
+      <h2 class="big">Teaching<br><span class="serif">meets</span><br>technology</h2>
+    </div>
+    <div>
+      <div class="step"><span class="n mono">/01</span><div><h3>PGT — Computer Science</h3><p>Teaching computer science and helping learners strengthen their digital and programming foundations.</p></div></div>
+      <div class="step"><span class="n mono">/02</span><div><h3>Web & App Development</h3><p>Building practical applications and exploring how software can solve real-world problems.</p></div></div>
+      <div class="step"><span class="n mono">/03</span><div><h3>Robotics & Hands-on Learning</h3><p>Bringing electronics, coding and experimentation together to encourage learning through making.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="belief">
+  <h2 id="belief"><span style="display:block">Learn</span><span class="serif" style="display:block">by</span><span style="display:block">building.</span></h2>
+  <p>Break a challenge into small steps. Test ideas. Improve the prototype. That loop is how every project — and every student — grows.</p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="label mono">05 — Get in touch</div>
+  <h2>Have an idea?<br><span class="serif">Let's build it.</span></h2>
+  <div class="contact-row">
+    <p>Talk to me about robotics, technology education, student projects or development work.</p>
+    <a class="mag" id="mag" href="https://wa.me/918104123137" target="_blank" rel="noopener" data-cursor="Chat"><span>Chat on<br>WhatsApp ↗</span></a>
+  </div>
+  <div class="foot mono">
+    <span>© <span id="year"></span> Ajay Jangid</span>
+    <span>Robotics Instructor · Educator · Developer</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasG=typeof gsap!=='undefined';
+$('#year').textContent=new Date().getFullYear();
+
+/* marquee */
+const words=['Arduino','Robotics','IoT','Sensors','RFID','Embedded','JavaScript','PHP','MySQL','Teaching','Prototyping'];
+const mqHTML=words.map(w=>`<span>${w}<i>✦</i></span>`).join('');
+$('#mq').innerHTML=mqHTML+mqHTML;
+
+/* menu */
+const sheet=$('#sheet');
+const setMenu=o=>{sheet.classList.toggle('open',o);$('#openMenu').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(window.__lenis)o?__lenis.stop():__lenis.start()};
+$('#openMenu').onclick=()=>setMenu(true);
+$('#closeMenu').onclick=()=>setMenu(false);
+$$('#sheet a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+/* smooth scroll */
+let lenis=null;
+if(typeof Lenis!=='undefined'&&!reduce){
+  lenis=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=lenis;
+  if(hasG&&typeof ScrollTrigger!=='undefined'){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  else{const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href');const el=id==='#top'?document.body:$(id);if(!el)return;
+  e.preventDefault();lenis?lenis.scrollTo(el,{offset:0,duration:1.4}):el.scrollIntoView({behavior:'smooth'});
+}));
+
+/* hero field: dot grid that reacts to pointer */
+const cv=$('#field'),cx=cv.getContext('2d');let W,H,dots=[],mx=-999,my=-999,dpr=Math.min(devicePixelRatio||1,2);
+function build(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  dots=[];const g=W<700?24:30;for(let y=g/2;y<H;y+=g)for(let x=g/2;x<W;x+=g)dots.push({x,y,ox:x,oy:y})}
+build();addEventListener('resize',build);
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+cv.parentElement.addEventListener('pointerleave',()=>{mx=my=-999});
+cv.parentElement.addEventListener('touchend',()=>setTimeout(()=>{mx=my=-999},600),{passive:true});
+let t0=0,heroVisible=true;
+new IntersectionObserver(([e])=>heroVisible=e.isIntersecting).observe(cv);
+function draw(t){requestAnimationFrame(draw);if(!heroVisible)return;t0=t*.001;cx.clearRect(0,0,W,H);
+  const R=W<700?110:170;
+  for(const d of dots){
+    let tx=d.ox,ty=d.oy+Math.sin(d.ox*.012+t0*1.2)*3;
+    const dx=d.ox-mx,dy=d.oy-my,dist=Math.hypot(dx,dy);let k=0;
+    if(dist<R){k=1-dist/R;tx+=dx/dist*k*28||0;ty+=dy/dist*k*28||0}
+    d.x+=(tx-d.x)*.12;d.y+=(ty-d.y)*.12;
+    cx.fillStyle=k>0?`rgba(255,91,31,${.35+k*.65})`:'rgba(239,233,220,.16)';
+    const s=1.1+k*2.2;cx.fillRect(d.x-s/2,d.y-s/2,s,s);
+  }
+}
+if(!reduce)requestAnimationFrame(draw);else{dots.forEach(d=>{cx.fillStyle='rgba(239,233,220,.16)';cx.fillRect(d.x,d.y,1.2,1.2)})}
+
+/* cursor */
+const cur=$('.cursor'),dot=$('.cursor-dot');
+if(matchMedia('(hover:hover)').matches&&hasG){
+  const xTo=gsap.quickTo(cur,'x',{duration:.5,ease:'power3'}),yTo=gsap.quickTo(cur,'y',{duration:.5,ease:'power3'});
+  addEventListener('pointermove',e=>{xTo(e.clientX);yTo(e.clientY);gsap.set(dot,{x:e.clientX,y:e.clientY})});
+  $$('a,button,[data-cursor],.tk-row').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
+}
+
+/* magnetic button */
+const mag=$('#mag');
+if(hasG&&matchMedia('(hover:hover)').matches){
+  mag.addEventListener('pointermove',e=>{const r=mag.getBoundingClientRect();gsap.to(mag,{x:(e.clientX-r.left-r.width/2)*.35,y:(e.clientY-r.top-r.height/2)*.35,duration:.4})});
+  mag.addEventListener('pointerleave',()=>gsap.to(mag,{x:0,y:0,duration:.8,ease:'elastic.out(1,.4)'}));
+}
+
+/* split manifesto into words */
+const man=$('#manifesto');
+(function split(node){[...node.childNodes].forEach(n=>{
+  if(n.nodeType===3){const frag=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p))frag.appendChild(document.createTextNode(p));else{const s=document.createElement('span');s.className='w';s.textContent=p;frag.appendChild(s)}});n.replaceWith(frag)}
+  else if(n.nodeType===1&&!n.classList.contains('w'))split(n)})})(man);
+
+/* preloader + intro */
+const lines=['> init ajay_jangid.portfolio','> loading <b>arduino</b> modules …','> calibrating sensors … ok','> compiling curiosity … ok','> ready.'];
+const boot=$('#boot'),loader=$('.loader');
+function intro(){
+  if(!hasG){loader.remove();return}
+  gsap.from('.hero h1 .row>span',{yPercent:110,duration:1.3,stagger:.1,ease:'expo.out'});
+  gsap.from('.fade,.hero-top p,.nav',{opacity:0,y:20,duration:1,stagger:.06,delay:.4,ease:'power3.out'});
+}
+if(!hasG||reduce){loader.remove();intro()}
+else{
+  let li=0;const iv=setInterval(()=>{if(li<lines.length){boot.innerHTML+=lines[li++]+'<br>'}else clearInterval(iv)},260);
+  const o={v:0};
+  gsap.to(o,{v:100,duration:1.8,ease:'power2.inOut',onUpdate:()=>{$('#count').textContent=Math.round(o.v);$('#bar').style.width=o.v+'%'},
+    onComplete:()=>{clearInterval(iv);gsap.to(loader,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'expo.inOut',onComplete:()=>loader.remove()});setTimeout(intro,350)}});
+  loader.style.clipPath='inset(0 0 0% 0)';
+  lenis&&lenis.stop();setTimeout(()=>lenis&&lenis.start(),2300);
+}
+
+if(!hasG||typeof ScrollTrigger==='undefined')return;
+gsap.registerPlugin(ScrollTrigger);
+if(reduce)return;
+
+/* hero parallax */
+gsap.to('.hero h1',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+/* manifesto word reveal */
+gsap.fromTo('#manifesto .w',{opacity:.12},{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#manifesto',start:'top 80%',end:'bottom 45%',scrub:true}});
+
+/* generic reveals */
+$$('.label,.big,.about-grid p,.spec,.tk-row,.step,.tk-head p,.work-intro p,.contact-row').forEach(el=>{
+  gsap.from(el,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+});
+
+/* project line drawing */
+$$('.proj .art').forEach(art=>{
+  const paths=art.querySelectorAll('.draw');
+  paths.forEach(p=>{try{const L=p.getTotalLength?p.getTotalLength():300;if(!p.getAttribute('stroke-dasharray')){p.style.strokeDasharray=L;p.style.strokeDashoffset=L}}catch(e){}});
+});
+const drawIn=art=>gsap.to([...art.querySelectorAll('.draw')].filter(p=>!p.getAttribute('stroke-dasharray')),{strokeDashoffset:0,duration:1.6,stagger:.06,ease:'power2.inOut'});
+gsap.to('.wheel',{rotation:360,repeat:-1,duration:3,ease:'none'});
+gsap.to('.spin',{rotation:360,repeat:-1,duration:9,ease:'none'});
+gsap.to('.led',{opacity:.15,repeat:-1,yoyo:true,duration:.6});
+gsap.fromTo('.wave',{opacity:.1},{opacity:1,repeat:-1,yoyo:true,duration:.7,stagger:.2});
+
+/* horizontal projects on desktop */
+const mm=gsap.matchMedia();
+mm.add('(min-width:900px)',()=>{
+  const track=$('#track');const dist=()=>track.scrollWidth-innerWidth;
+  const tween=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#pin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
+  // re-bind line drawing to horizontal movement
+  $$('.proj .art').forEach(art=>ScrollTrigger.create({trigger:art,containerAnimation:tween,start:'left 90%',once:true,onEnter:()=>drawIn(art)}));
+});
+mm.add('(max-width:899px)',()=>{
+  $$('.proj .art').forEach(art=>ScrollTrigger.create({trigger:art,start:'top 85%',once:true,onEnter:()=>drawIn(art)}));
+});
+
+/* belief scale */
+gsap.from('#belief span',{yPercent:60,opacity:0,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.belief',start:'top 75%',end:'center 55%',scrub:1}});
+
+/* contact headline */
+gsap.from('.contact h2',{yPercent:20,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.contact',start:'top 70%'}});
+
+addEventListener('load',()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
